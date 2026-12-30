@@ -381,13 +381,26 @@ const Membership = () => {
                   <FaCrown />
                 )}
               </div> */}
-              <div className="plan-icon">
+              {/* <div className="plan-icon"> */}
+              <div
+                className={`plan-icon icon-${plan.name.toLowerCase()}`}
+                style={
+                plan.name === "Platinum"
+                ? {
+                      background: "linear-gradient(135deg, #eceefa, #c9cdee)",
+                      border: "1px solid #b9bfe6",
+                      boxShadow: "0 4px 12px rgba(27, 31, 94, 0.12)",
+                      color: "#1b1f5e",
+                  }
+                : undefined
+               }
+               >
                {plan.name === "Silver" && "✧"}
                {plan.name === "Gold" && <FaCrown />}
                {plan.name === "Diamond" && <FaGem />}
                {plan.name === "Platinum" && <FaStar />}
               </div>
-
+            
               {/* Plan Details */}
               <h2>{plan.name}</h2>
               <h3>Membership</h3>
