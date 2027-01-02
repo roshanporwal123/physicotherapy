@@ -5,6 +5,9 @@ import "./About.css";
 import Aboutbanner from '../Aboutbanner/Aboutbanner.jsx'
 import Testimonial from '../Testimonial/Testimonial.jsx'
 import Featurecards from "../Featurecards/Featurecards.jsx";
+import Diseases from "../Diseases/Diseases.jsx";
+import OurClinics from "../OurClinics/OurClinics.jsx";
+import PaddleWheel from "../../components/PaddleWheel.jsx";
 
 const aboutTabs = [
   {
@@ -190,7 +193,10 @@ export default function About() {
           </div>
         </div>
       </section>
+      <Diseases />
+      <PaddleWheel/>
       <Testimonial/>
+      <OurClinics/>
       <Featurecards/>
     </main>
     </>

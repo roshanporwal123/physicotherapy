@@ -1,0 +1,28 @@
+.docs{--teal:#0d8f7e;--navy:#0b2545;padding:80px 6%;background:#f4fbfa;color:var(--navy)}
+.docs-head{text-align:center}
+.docs h2{font-size:clamp(2rem,5vw,3.5rem);margin:0}
+.word{display:inline-block;overflow:hidden;margin:0 .15em;padding-bottom:.1em}
+.word>span{display:inline-block}
+.ecg{width:min(400px,80%)}
+.ecg path{fill:none;stroke:var(--teal);stroke-width:2.5;stroke-dasharray:1}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:28px 0 40px}
+.chips button{padding:9px 18px;border:1px solid #bfe3dd;border-radius:99px;background:#fff;color:var(--navy);cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--navy);color:#fff}
+.doc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));gap:28px}
+.doc-card{background:#fff;border-radius:120px 120px 18px 18px;overflow:hidden;border:1px solid #d5ece8;transition:translate .35s,box-shadow .35s}
+.doc-card:hover{translate:0 -8px;box-shadow:0 20px 40px #0b254522}
+.doc-photo{position:relative;aspect-ratio:4/5;display:grid;place-items:center;font-size:5rem;background:linear-gradient(160deg,#d8f3ee,#9ed8ce);overflow:hidden}
+.doc-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:scale .6s}
+.doc-card:hover img{scale:1.07}
+.doc-body{padding:22px}.doc-body h3{margin:0 0 6px;color:var(--teal)}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+.btn{padding:11px 18px;border:1px solid var(--navy);border-radius:99px;background:none;color:var(--navy);text-decoration:none;cursor:pointer;font:inherit}
+.btn.solid{background:var(--teal);border-color:var(--teal);color:#fff}
+.profile{display:grid;grid-template-columns:minmax(0,400px) 1fr;gap:48px;align-items:center}
+.profile .doc-photo{border-radius:200px 200px 18px 18px}
+.modal-bg{position:fixed;inset:0;z-index:1000;background:#0b2545b3;display:grid;place-items:center;padding:20px}
+.modal{position:relative;background:#fff;border-radius:18px;padding:28px;width:min(420px,100%)}
+.modal form{display:grid;gap:12px}
+.modal input{padding:12px;border:1px solid #bfe3dd;border-radius:8px;font:inherit}
+.close{position:absolute;top:10px;right:14px;border:0;background:none;font-size:1.6rem;cursor:pointer}
+@media(max-width:700px){.profile{grid-template-columns:1fr}.docs{padding:56px 20px}}

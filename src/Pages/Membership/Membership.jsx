@@ -145,38 +145,39 @@ import {
 } from "react-icons/fa";
 import membership from "../../assets/membership.jpeg";
 
+
 const plans = [
   {
     name: "Silver",
     planId: "silver",
-    duration: "1 Month",
+    duration: "1 Months",
     price: 500,
     discount: "25% OFF",
     description: "Start your recovery journey",
   },
   {
-    name: "Diamond",
-    planId: "diamond",
+    name: "Gold",
+    planId: "gold",
     duration: "3 Months",
     price: 1000,
-    discount: "30% OFF",
+    discount: "50% OFF",
+    description: "Premium care for a healthier life",
+  },
+  {
+    name: "Diamond",
+    planId: "diamond",
+    duration: "6 Months",
+    price: 1500,
+    discount: "75% OFF",
     description: "Advanced care for better results",
   },
   {
     name: "Platinum",
     planId: "platinum",
-    duration: "6 Months",
-    price: 1500,
-    discount: "40% OFF", // apna actual discount daalo
-    description: "Complete care for lasting wellness",
-  },
-  {
-    name: "Gold",
-    planId: "gold",
     duration: "12 Months",
     price: 2000,
-    discount: "50% OFF",
-    description: "Premium care for a healthier life",
+    discount: "90% OFF", // apna actual discount daalo
+    description: "Complete care for lasting wellness",
   },
 ];
 
@@ -447,7 +448,7 @@ const Membership = () => {
           </p>
         </div>
       </div>
-    </section>
+    </section> 
   );
 };
 

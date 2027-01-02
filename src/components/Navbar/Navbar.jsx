@@ -2,12 +2,12 @@
 import React, { useState, useEffect, useRef } from "react";
 import { Link, NavLink } from "react-router-dom";
 import "./Navbar.css";
-import logo from "../../assets/logo1.jpeg";
+import logo from "../../assets/logo1.png";
 
 const links = [
   { to: "/", label: "Home", end: true },
   { to: "/about", label: "About Us" },
-  { to: "/condition-we-treat", label: "Conditions We Treat" },
+  // { to: "/condition-we-treat", label: "Conditions We Treat" },
   { to: "/our-membership", label: "Our Membership" },
   { to: "/patient-history", label: "Patient History" },
   { to: "/contact", label: "Contact" },

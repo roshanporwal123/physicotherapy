@@ -145,10 +145,10 @@ const PatientRecord = () => {
   // =====================================
 
   return (
+
     <main className="records-page">
 
       {/* HEADER */}
-
       <header className="records-header">
         <div className="records-logo">✚</div>
 
@@ -278,6 +278,7 @@ const PatientRecord = () => {
         </div>
 
       </section>
+      
 
       {/* FOOTER */}
 

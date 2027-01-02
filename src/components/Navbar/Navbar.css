@@ -477,3 +477,13 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+.physio-logo,
+.physio-logo img {
+  background: transparent;
+  box-shadow: none;
+}
+
+.physio-logo img {
+  mix-blend-mode: multiply;
+}

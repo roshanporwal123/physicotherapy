@@ -6,20 +6,40 @@ import Human from '../HumanSkel/Human'
 import Specializations from "../Specialisedphysico/Specialization";
 import Whychooseus from "../Whychooseus/Whychooseus";
 import { Link } from "react-router-dom";
+import SpecialistDoctors from "../../components/SpecialistDoctors";
+
+// const slides = [
+//   {
+//     image:
+//       "https://images.pexels.com/photos/4506214/pexels-photo-4506214.jpeg",
+//     position: "center 45%",
+//   },
+//   {
+//     image:
+//       "https://images.pexels.com/photos/20860594/pexels-photo-20860594.jpeg",
+//     position: "center 45%",
+//   },
+//   {
+//     image:
+//       "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=2000&q=90",
+//     position: "center 40%",
+//   },
+// ];
+
 const slides = [
   {
     image:
-      "https://images.pexels.com/photos/4506214/pexels-photo-4506214.jpeg",
+      "https://images.pexels.com/photos/3946840/pexels-photo-3946840.jpeg?auto=compress&cs=tinysrgb&w=1920",
     position: "center 45%",
   },
   {
     image:
-      "https://images.pexels.com/photos/20860594/pexels-photo-20860594.jpeg",
+      "https://images.pexels.com/photos/6129688/pexels-photo-6129688.jpeg?auto=compress&cs=tinysrgb&w=1920",
     position: "center 45%",
   },
   {
     image:
-      "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=2000&q=90",
+      "https://images.pexels.com/photos/20860624/pexels-photo-20860624.jpeg?auto=compress&cs=tinysrgb&w=1920",
     position: "center 40%",
   },
 ];
@@ -275,6 +295,8 @@ export default function Home() {
           ))}
         </div>
       </section>
+
+     <SpecialistDoctors />
 
       {/* OUR VISION & MISSION SECTION */}
 <section className="home-vision-mission">

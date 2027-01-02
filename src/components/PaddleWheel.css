@@ -1,0 +1,91 @@
+/* .pw-section {
+  --w: clamp(130px, 16vw, 220px);
+  --r: calc(var(--w) * 2.55);
+  padding: 100px 0 60px;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+.pw-title {
+  margin: 0 0 50px;
+  color: #12332f;
+  font-family: "Playfair Display", serif;
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  text-align: center;
+}
+
+.pw-stage {
+  width: var(--w);
+  height: calc(var(--w) * 1.25);
+  margin: 0 auto;
+  perspective: 1400px;
+}
+
+.pw-tilt,
+.pw-depth,
+.pw-wheel {
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+}
+
+.pw-depth {
+  transform: translateZ(calc(var(--r) * -1));
+}
+
+.pw-card {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  border-radius: 14px;
+  backface-visibility: hidden;
+} */
+
+.pw-section {
+  --w: min(360px, 40vw, 44vh);
+  --h: calc(var(--w) * 0.75);
+  padding: 100px 0 60px;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+.pw-title {
+  margin: 0;
+  color: #12332f;
+  font-family: "Playfair Display", serif;
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  text-align: center;
+}
+
+.pw-stage {
+  position: relative;
+  height: calc(var(--h) * 2);
+  perspective: 1600px;
+}
+
+.pw-tilt,
+.pw-arm {
+  position: absolute;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+}
+
+.pw-tilt {
+  left: 50%;
+  top: 50%;
+}
+
+.pw-card {
+  position: absolute;
+  left: 10px;
+  top: calc(var(--h) / -2);
+  width: var(--w);
+  height: var(--h);
+  max-width: none;
+  object-fit: cover;
+  border-radius: 8px;
+}

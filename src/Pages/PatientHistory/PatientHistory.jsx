@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import "./PatientHistory.css";
 
+
 const PatientHistory = () => {
   const [phone, setPhone] = useState("");
   const [loading, setLoading] = useState(false);
@@ -90,6 +91,7 @@ const PatientHistory = () => {
   };
 
   return (
+
     <section className="patient-history-page">
       <div className="patient-history-overlay"></div>
 
