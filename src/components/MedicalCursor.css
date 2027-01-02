@@ -1,0 +1,37 @@
+.med-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border: 2px solid #1fb39c;
+  border-radius: 50%;
+  color: #0f7a6c;
+  font: 700 20px/1 sans-serif;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0;
+  transition: width 0.3s, height 0.3s, background 0.3s, opacity 0.3s;
+}
+
+.med-cursor span::before {
+  content: "+";
+}
+
+.med-cursor.is-on {
+  opacity: 1;
+}
+
+.med-cursor.is-card {
+  width: 70px;
+  height: 70px;
+  background: rgba(31, 179, 156, 0.9);
+  color: #fff;
+  font-size: 15px;
+}
+
+.med-cursor.is-card span::before {
+  content: "Book";
+}

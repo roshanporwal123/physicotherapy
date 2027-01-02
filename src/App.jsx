@@ -13,6 +13,7 @@ import PatientHistory from './Pages/PatientHistory/PatientHistory';
 import PatientRecord from './Pages/PatientRecord/PatientRecord';
 import Scroll from './components/Scrollbar/Scroll';
 import DoctorProfile from './Pages/DoctorProfile';
+import MedicalCursor from './components/MedicalCursor';
 // import MedicalAnimation from './components/MedicalAnimation/MedicalAnimation';
 
 const App = () => {
@@ -20,7 +21,7 @@ const App = () => {
   <>
      <Navbar />
      <Scroll/>
-
+     <MedicalCursor />
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/about" element={<About />} />
