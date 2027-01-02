@@ -1,128 +1,348 @@
-import { useEffect, useRef } from "react";
-import "./Human.css";
-import { Link } from "react-router-dom";
-/*
-  Stage ka design grid 1600 x 1250 hai (sab kuch % me scale hota hai).
-  dot   = body par hotspot point (hamesha fixed)
-  lineX = connector ki vertical line ka x
-  card  = card ki FINAL position (x, y, width)
-*/
-const W = 1600;
-const H = 1250;
+// import { useEffect, useRef } from "react";
+// import "./Human.css";
+// import { Link } from "react-router-dom";
+// /*
+//   Stage ka design grid 1600 x 1250 hai (sab kuch % me scale hota hai).
+//   dot   = body par hotspot point (hamesha fixed)
+//   lineX = connector ki vertical line ka x
+//   card  = card ki FINAL position (x, y, width)
+// */
+// const W = 1600;
+// const H = 1250;
 
+// const services = [
+//   {
+//     title: "Neck Stiffness",
+//     description: "Therapeutic Touch, Controlled Motion, Reduce Stiffness",
+//     image:
+//       "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=500&q=85",
+//     dot: [739, 225],
+//     lineX: 605,
+//     card: { x: 190, y: 313, w: 562 },
+//   },
+//   {
+//     title: "Hand Tightness",
+//     description: "Reclaim Hand Function Through Targeted Treatment",
+//     image:
+//       "https://medicaldemos2.wpenginepowered.com/physeo/wp-content/uploads/sites/2/2025/07/home-3-hotspot-img-4.jpg",
+//     dot: [750, 325],
+//     lineX: 887,
+//     card: { x: 738, y: 412, w: 563 },
+//   },
+//   {
+//     title: "Palm Discomfort",
+//     description: "Personalized hand therapy to relieve stress and tension.",
+//     image:
+//       "https://medicaldemos2.wpenginepowered.com/physeo/wp-content/uploads/sites/2/2025/07/home-3-hotspot-img-3.jpg",
+//     dot: [937, 600],
+//     lineX: 937,
+//     card: { x: 788, y: 687, w: 563 },
+//   },
+//   {
+//     title: "Leg Fatigue",
+//     description: "Restore Strength and Comfort in Your Legs Through Expert Therapy",
+//     image:
+//       "https://medicaldemos2.wpenginepowered.com/physeo/wp-content/uploads/sites/2/2025/07/home-3-hotspot-img-2.jpg",
+//     dot: [575, 807],
+//     lineX: 439,
+//     card: { x: 25, y: 895, w: 562 },
+//   },
+// ];
+
+// const pct = (v, total) => `${(v / total) * 100}%`;
+
+// export default function Human() {
+//   const stageRef = useRef(null);
+
+//   useEffect(() => {
+//     const stage = stageRef.current;
+//     if (!stage) return;
+
+//     const slots = stage.querySelectorAll(".human-slot");
+//     const cards = stage.querySelectorAll(".human-card");
+//     const lines = stage.querySelectorAll(".human-lines polyline");
+//     let raf = 0;
+
+//     const OFFSET = 23; // cqw: card kitna upar se aayega
+//     const reduceMotion = window.matchMedia(
+//       "(prefers-reduced-motion: reduce)"
+//     ).matches;
+
+//     const clamp = (v, min, max) => Math.min(max, Math.max(min, v));
+
+//     const drawLines = () => {
+//       const sr = stage.getBoundingClientRect();
+//       services.forEach((s, i) => {
+//         const dx = (s.dot[0] / W) * sr.width;
+//         const dy = (s.dot[1] / H) * sr.height;
+//         const lx = (s.lineX / W) * sr.width;
+//         const cr = cards[i].getBoundingClientRect();
+//         const top = cr.top - sr.top;
+//         const bottom = cr.bottom - sr.top;
+//         const ey = (top + bottom) / 2 < dy ? bottom : top;
+//         lines[i].setAttribute("points", `${dx},${dy} ${lx},${dy} ${lx},${ey}`);
+//       });
+//     };
+
+//     // Scroll ke hisaab se har card ki position set karta hai
+//     const update = () => {
+//       raf = 0;
+//       const vh = window.innerHeight;
+
+//       slots.forEach((slot, i) => {
+//         if (reduceMotion) {
+//           cards[i].style.transform = "";
+//           return;
+//         }
+//         const top = slot.getBoundingClientRect().top;
+
+//         // slot screen ke 95% par -> p = 0 (card upar)
+//         // slot screen ke 50% par -> p = 1 (card apni jagah)
+//         const start = vh * 0.95;
+//         const end = vh * 0.5;
+//         let p = clamp((start - top) / (start - end), 0, 1);
+//         p = p * p * (3 - 2 * p); // smooth ease
+
+//         cards[i].style.transform = `translateY(${-(1 - p) * OFFSET}cqw)`;
+//       });
+
+//       drawLines();
+//     };
+
+//     const onScroll = () => {
+//       if (!raf) raf = requestAnimationFrame(update);
+//     };
+
+//     update();
+//     window.addEventListener("scroll", onScroll, { passive: true });
+//     window.addEventListener("resize", onScroll);
+
+//     return () => {
+//       cancelAnimationFrame(raf);
+//       window.removeEventListener("scroll", onScroll);
+//       window.removeEventListener("resize", onScroll);
+//     };
+//   }, []);
+
+//   return (
+//     <section className="human-section">
+//       <div className="human-heading">
+//         <h2>Understand your body. Move without limits.</h2>
+//         <p>
+//           Personalized physiotherapy to support mobility, comfort and a
+//           healthier, more active life.
+//         </p>
+//       </div>
+
+//       <div className="human-scroll">
+//         <div className="human-stage" ref={stageRef}>
+//           <img
+//             src="https://medicaldemos2.wpenginepowered.com/physeo/wp-content/uploads/sites/2/2025/07/home-3-hotspot-bg.png"
+//             alt="Human body anatomy illustration"
+//             className="human-skeleton-image"
+//           />
+
+//           {/* Connector lines (cards ke peeche) */}
+//           <svg className="human-lines" aria-hidden="true">
+//             {services.map((s) => (
+//               <polyline key={s.title} />
+//             ))}
+//           </svg>
+
+//           {/* Dots (cards ke peeche) */}
+//           {services.map((s) => (
+//             <span
+//               key={s.title}
+//               className="human-dot"
+//               style={{ left: pct(s.dot[0], W), top: pct(s.dot[1], H) }}
+//             />
+//           ))}
+
+//           {/* Cards */}
+//           {services.map((s) => (
+//             <div
+//               key={s.title}
+//               className="human-slot"
+//               style={{
+//                 left: pct(s.card.x, W),
+//                 top: pct(s.card.y, H),
+//                 width: pct(s.card.w, W),
+//               }}
+//             >
+//               <article className="human-card">
+//                 <img src={s.image} alt={s.title} loading="lazy" />
+//                 <div className="human-card-body">
+//                   <h3>{s.title}</h3>
+//                   <p>{s.description}</p>
+//                   <Link to="/condition-we-treat">View Services</Link>
+//                 </div>
+//               </article>
+//             </div>
+//           ))}
+//         </div>
+//       </div>
+
+//       <div className="human-bottom">
+//         <p>Every movement is a step towards feeling better.</p>
+//         <Link to="/contact" className="human-cta">
+//           Start your recovery
+//         </Link>
+//       </div>
+//     </section>
+//   );
+// }
+import { useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useGSAP } from "@gsap/react";
+import { Link } from "react-router-dom";
+import "./Human.css";
+
+gsap.registerPlugin(useGSAP, ScrollTrigger);
+
+const theme =
+  "https://medicaldemos2.wpenginepowered.com/physeo/wp-content/uploads/sites/2/2025/07/home-3-hotspot-";
+
+// point = body par dot ki jagah [daayein-baayein, upar-niche]
 const services = [
   {
     title: "Neck Stiffness",
     description: "Therapeutic Touch, Controlled Motion, Reduce Stiffness",
     image:
       "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=500&q=85",
-    dot: [739, 225],
-    lineX: 605,
-    card: { x: 190, y: 313, w: 562 },
+    point: [-0.05, 0.175],
   },
   {
     title: "Hand Tightness",
     description: "Reclaim Hand Function Through Targeted Treatment",
-    image:
-      "https://medicaldemos2.wpenginepowered.com/physeo/wp-content/uploads/sites/2/2025/07/home-3-hotspot-img-4.jpg",
-    dot: [750, 325],
-    lineX: 887,
-    card: { x: 738, y: 412, w: 563 },
+    image: `${theme}img-4.jpg`,
+    point: [0.11, 0.28],
   },
   {
     title: "Palm Discomfort",
     description: "Personalized hand therapy to relieve stress and tension.",
-    image:
-      "https://medicaldemos2.wpenginepowered.com/physeo/wp-content/uploads/sites/2/2025/07/home-3-hotspot-img-3.jpg",
-    dot: [937, 600],
-    lineX: 937,
-    card: { x: 788, y: 687, w: 563 },
+    image: `${theme}img-3.jpg`,
+    point: [0.13, 0.565],
   },
   {
     title: "Leg Fatigue",
     description: "Restore Strength and Comfort in Your Legs Through Expert Therapy",
-    image:
-      "https://medicaldemos2.wpenginepowered.com/physeo/wp-content/uploads/sites/2/2025/07/home-3-hotspot-img-2.jpg",
-    dot: [575, 807],
-    lineX: 439,
-    card: { x: 25, y: 895, w: 562 },
+    image: `${theme}img-2.jpg`,
+    point: [-0.06, 0.76],
+  },
+  {
+    title: "Back Pain",
+    description: "Guided therapy to ease pain and improve posture.",
+    image: "/body/back-pain.jpg",
+    point: [0.01, 0.38],
+  },
+  {
+    title: "Knee Pain",
+    description: "Build strength and stability for comfortable movement.",
+    image: "/body/knee-pain.jpg",
+    point: [0.035, 0.68],
   },
 ];
-
-const pct = (v, total) => `${(v / total) * 100}%`;
 
 export default function Human() {
   const stageRef = useRef(null);
 
-  useEffect(() => {
-    const stage = stageRef.current;
-    if (!stage) return;
+  useGSAP(
+    () => {
+      const stage = stageRef.current;
+      const cards = gsap.utils.toArray(".human-card");
+      const lines = gsap.utils.toArray(".human-lines polyline");
+      const mm = gsap.matchMedia();
 
-    const slots = stage.querySelectorAll(".human-slot");
-    const cards = stage.querySelectorAll(".human-card");
-    const lines = stage.querySelectorAll(".human-lines polyline");
-    let raf = 0;
+      mm.add(
+        {
+          wide: "(min-width: 701px)",
+          calm: "(prefers-reduced-motion: reduce)",
+        },
+        ({ conditions }) => {
+          if (!conditions.wide) return;
 
-    const OFFSET = 23; // cqw: card kitna upar se aayega
-    const reduceMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
+          const state = { angle: -90, spread: conditions.calm ? 1 : 0 };
 
-    const clamp = (v, min, max) => Math.min(max, Math.max(min, v));
+          const draw = () => {
+            const w = stage.offsetWidth;
+            const h = stage.offsetHeight;
 
-    const drawLines = () => {
-      const sr = stage.getBoundingClientRect();
-      services.forEach((s, i) => {
-        const dx = (s.dot[0] / W) * sr.width;
-        const dy = (s.dot[1] / H) * sr.height;
-        const lx = (s.lineX / W) * sr.width;
-        const cr = cards[i].getBoundingClientRect();
-        const top = cr.top - sr.top;
-        const bottom = cr.bottom - sr.top;
-        const ey = (top + bottom) / 2 < dy ? bottom : top;
-        lines[i].setAttribute("points", `${dx},${dy} ${lx},${dy} ${lx},${ey}`);
-      });
-    };
+            cards.forEach((card, i) => {
+              const a =
+                ((state.angle + (i * 360) / cards.length) * Math.PI) / 180;
+              const x = Math.cos(a) * w * 0.36 * state.spread;
+              const y = Math.sin(a) * w * 0.3 * state.spread;
 
-    // Scroll ke hisaab se har card ki position set karta hai
-    const update = () => {
-      raf = 0;
-      const vh = window.innerHeight;
+              gsap.set(card, {
+                xPercent: -50,
+                yPercent: -50,
+                x,
+                y,
+                scale: 0.4 + 0.6 * state.spread,
+                autoAlpha: state.spread,
+              });
 
-      slots.forEach((slot, i) => {
-        if (reduceMotion) {
-          cards[i].style.transform = "";
-          return;
+              const [px, py] = services[i].point;
+              const dx = w / 2 + px * 0.92 * h;
+              const dy = h * (0.04 + 0.92 * py);
+              const cx = w / 2 + x;
+              const cy = h / 2 + y;
+
+              lines[i].setAttribute(
+                "points",
+                `${dx},${dy} ${cx},${dy} ${cx},${cy}`
+              );
+              lines[i].style.opacity = state.spread;
+            });
+          };
+
+          draw();
+          const observer = new ResizeObserver(draw);
+          observer.observe(stage);
+
+          let spin;
+          if (!conditions.calm) {
+            gsap.to(state, {
+              spread: 1,
+              duration: 1.4,
+              ease: "power3.out",
+              onUpdate: draw,
+              scrollTrigger: { trigger: stage, start: "top 70%", once: true },
+            });
+            spin = gsap.to(state, {
+              angle: 270,
+              duration: 30, // kam = tez
+              ease: "none",
+              repeat: -1,
+              onUpdate: draw,
+            });
+          }
+
+          const pause = () => spin?.pause();
+          const play = () => spin?.play();
+          cards.forEach((card) => {
+            card.addEventListener("pointerenter", pause);
+            card.addEventListener("pointerleave", play);
+            card.addEventListener("focusin", pause);
+            card.addEventListener("focusout", play);
+          });
+
+          return () => {
+            observer.disconnect();
+            cards.forEach((card) => {
+              card.removeEventListener("pointerenter", pause);
+              card.removeEventListener("pointerleave", play);
+              card.removeEventListener("focusin", pause);
+              card.removeEventListener("focusout", play);
+            });
+            gsap.set(cards, { clearProps: "all" });
+          };
         }
-        const top = slot.getBoundingClientRect().top;
-
-        // slot screen ke 95% par -> p = 0 (card upar)
-        // slot screen ke 50% par -> p = 1 (card apni jagah)
-        const start = vh * 0.95;
-        const end = vh * 0.5;
-        let p = clamp((start - top) / (start - end), 0, 1);
-        p = p * p * (3 - 2 * p); // smooth ease
-
-        cards[i].style.transform = `translateY(${-(1 - p) * OFFSET}cqw)`;
-      });
-
-      drawLines();
-    };
-
-    const onScroll = () => {
-      if (!raf) raf = requestAnimationFrame(update);
-    };
-
-    update();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-
-    return () => {
-      cancelAnimationFrame(raf);
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-    };
-  }, []);
+      );
+    },
+    { scope: stageRef }
+  );
 
   return (
     <section className="human-section">
@@ -134,52 +354,40 @@ export default function Human() {
         </p>
       </div>
 
-      <div className="human-scroll">
-        <div className="human-stage" ref={stageRef}>
-          <img
-            src="https://medicaldemos2.wpenginepowered.com/physeo/wp-content/uploads/sites/2/2025/07/home-3-hotspot-bg.png"
-            alt="Human body anatomy illustration"
-            className="human-skeleton-image"
+      <div className="human-stage" ref={stageRef}>
+        <img
+          src={`${theme}bg.png`}
+          alt="Human body anatomy illustration"
+          className="human-skeleton-image"
+        />
+
+        <svg className="human-lines" aria-hidden="true">
+          {services.map((s) => (
+            <polyline key={s.title} />
+          ))}
+        </svg>
+
+        {services.map((s) => (
+          <span
+            key={s.title}
+            className="human-dot"
+            style={{
+              left: `calc(50% + ${s.point[0] * 68}cqw)`,
+              top: `${4 + s.point[1] * 92}%`,
+            }}
           />
+        ))}
 
-          {/* Connector lines (cards ke peeche) */}
-          <svg className="human-lines" aria-hidden="true">
-            {services.map((s) => (
-              <polyline key={s.title} />
-            ))}
-          </svg>
-
-          {/* Dots (cards ke peeche) */}
-          {services.map((s) => (
-            <span
-              key={s.title}
-              className="human-dot"
-              style={{ left: pct(s.dot[0], W), top: pct(s.dot[1], H) }}
-            />
-          ))}
-
-          {/* Cards */}
-          {services.map((s) => (
-            <div
-              key={s.title}
-              className="human-slot"
-              style={{
-                left: pct(s.card.x, W),
-                top: pct(s.card.y, H),
-                width: pct(s.card.w, W),
-              }}
-            >
-              <article className="human-card">
-                <img src={s.image} alt={s.title} loading="lazy" />
-                <div className="human-card-body">
-                  <h3>{s.title}</h3>
-                  <p>{s.description}</p>
-                  <Link to="/condition-we-treat">View Services</Link>
-                </div>
-              </article>
+        {services.map((s) => (
+          <article key={s.title} className="human-card">
+            <img src={s.image} alt={s.title} />
+            <div className="human-card-body">
+              <h3>{s.title}</h3>
+              <p>{s.description}</p>
+              <Link to="/condition-we-treat">View Services</Link>
             </div>
-          ))}
-        </div>
+          </article>
+        ))}
       </div>
 
       <div className="human-bottom">

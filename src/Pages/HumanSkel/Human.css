@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Marcellus&display=swap");
+/* @import url("https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Marcellus&display=swap");
 
 .human-section {
   --bg: #dfe8e1;
@@ -31,16 +31,15 @@
   margin: 0;
   line-height: 1.6;
   opacity: 0.8;
-}
+} */
 
-/* ---------- Wrapper (slider nahi, sirf overflow hide) ---------- */
-.human-scroll {
+/* ---------- Wrapper ---------- */
+/* .human-scroll {
   overflow: hidden;
-}
+} */
 
-/* ---------- Stage ----------
-   Sab sizes cqw me hain, isliye stage ke saath poora layout scale hota hai. */
-.human-stage {
+/* ---------- Stage (sab sizes cqw me) ---------- */
+/* .human-stage {
   position: relative;
   width: 100%;
   max-width: 1600px;
@@ -57,10 +56,10 @@
   max-width: 100%;
   transform: translateX(-50%);
   object-fit: contain;
-}
+} */
 
-/* ---------- Lines + dots (cards ke peeche) ---------- */
-.human-lines {
+/* ---------- Lines + dots ---------- */
+/* .human-lines {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -83,11 +82,17 @@
   background: #fff;
   box-shadow: 0 0 0 0.5cqw rgba(255, 255, 255, 0.55);
   transform: translate(-50%, -50%);
-}
+} */
 
 /* ---------- Cards ---------- */
-.human-slot {
+/* .human-slot {
   position: absolute;
+  transition: translate 0.3s;
+}
+
+.human-slot:hover {
+  translate: 0 -6px;
+  z-index: 2;
 }
 
 .human-card {
@@ -99,7 +104,7 @@
   border-radius: 0.65cqw;
   background: var(--card);
   color: var(--card-text);
-  will-change: transform; /* transform JS scroll se set hota hai */
+  backface-visibility: hidden;
 }
 
 .human-card img {
@@ -134,10 +139,10 @@
 
 .human-card-body a:hover {
   color: #8fdce0;
-}
+} */
 
 /* ---------- Bottom ---------- */
-.human-bottom {
+/* .human-bottom {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -163,23 +168,24 @@
 
 .human-cta:hover {
   background: var(--accent);
-}
+} */
 
-/* ---------- Tablet / Mobile: poora layout chhota hokar fit hota hai ---------- */
-@media (max-width: 860px) {
+/* ---------- Tablet ---------- */
+/* @media (max-width: 860px) {
   .human-section {
     padding: 60px 12px 50px;
   }
+
   .human-heading,
   .human-bottom {
     padding: 0 8px;
   }
-}
+} */
 
-/* ---------- Phones: stage thoda lamba, card text chhota par readable ---------- */
-@media (max-width: 600px) {
+/* ---------- Phones ---------- */
+/* @media (max-width: 600px) {
   .human-stage {
-    aspect-ratio: 1 / 1.45; /* height badhne se cards aapas me overlap nahi honge */
+    aspect-ratio: 1 / 1.45;
   }
 
   .human-card {
@@ -189,7 +195,7 @@
   }
 
   .human-card img {
-    display: none; /* chhoti screen par jagah nahi, isliye image hide */
+    display: none;
   }
 
   .human-card-body h3 {
@@ -215,7 +221,182 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .human-slot {
+    transition: none;
+  }
+} */
+
+@import url("https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Marcellus&display=swap");
+
+.human-section {
+  padding: 90px 24px 70px;
+  background: #dfe8e1;
+  color: #1f3a40;
+  overflow: hidden;
+  font-family: "Lato", sans-serif;
+}
+
+.human-heading {
+  max-width: 640px;
+  margin: 0 auto 40px;
+  text-align: center;
+}
+
+.human-heading h2,
+.human-card h3,
+.human-bottom p {
+  font-family: "Marcellus", Georgia, serif;
+  font-weight: 400;
+}
+
+.human-heading h2 {
+  font-size: clamp(2rem, 4.5vw, 3.3rem);
+  margin: 0 0 14px;
+}
+
+.human-stage {
+  position: relative;
+  width: 100%;
+  max-width: max(700px, min(1200px, 120vh));
+  aspect-ratio: 100 / 74;
+  margin: 0 auto;
+  container-type: inline-size;
+}
+
+.human-skeleton-image {
+  position: absolute;
+  left: 50%;
+  top: 4%;
+  height: 92%;
+  transform: translateX(-50%);
+  object-fit: contain;
+}
+
+.human-lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.human-lines polyline {
+  fill: none;
+  stroke: #1f3a40;
+  stroke-width: 1;
+}
+
+.human-dot {
+  position: absolute;
+  width: 1.4cqw;
+  height: 1.4cqw;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 0.4cqw rgba(54, 173, 180, 0.5);
+  transform: translate(-50%, -50%);
+}
+
+.human-card {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  box-sizing: border-box;
+  width: 26cqw;
+  display: flex;
+  align-items: center;
+  gap: 1.2cqw;
+  padding: 0.9cqw;
+  border-radius: 0.8cqw;
+  background: #1f3a40;
+  color: #fff;
+  visibility: hidden;
+}
+
+.human-card img {
+  flex: 0 0 7cqw;
+  width: 7cqw;
+  height: 7cqw;
+  object-fit: cover;
+  border-radius: 0.5cqw;
+}
+
+.human-card h3 {
+  margin: 0 0 0.4cqw;
+  font-size: 1.7cqw;
+}
+
+.human-card p {
+  margin: 0 0 0.4cqw;
+  font-size: 1.1cqw;
+  line-height: 1.35;
+}
+
+.human-card a {
+  color: inherit;
+  font-size: 1.1cqw;
+}
+
+.human-bottom {
+  margin-top: 50px;
+  text-align: center;
+}
+
+.human-bottom p {
+  margin: 0 0 18px;
+  font-size: 1.4rem;
+}
+
+.human-cta {
+  display: inline-block;
+  padding: 13px 30px;
+  border-radius: 999px;
+  background: #1f3a40;
+  color: #fff;
+  text-decoration: none;
+}
+
+/* Mobile: circle ki jagah simple list */
+@media (max-width: 700px) {
+  .human-stage {
+    display: grid;
+    gap: 12px;
+    aspect-ratio: auto;
+  }
+
+  .human-lines,
+  .human-dot {
+    display: none;
+  }
+
+  .human-skeleton-image {
+    position: static;
+    transform: none;
+    width: 100%;
+    height: 320px;
+  }
+
   .human-card {
-    will-change: auto;
+    position: static;
+    width: 100%;
+    visibility: visible;
+    gap: 12px;
+    padding: 10px;
+    border-radius: 10px;
+  }
+
+  .human-card img {
+    flex-basis: 80px;
+    width: 80px;
+    height: 80px;
+  }
+
+  .human-card h3 {
+    font-size: 18px;
+  }
+
+  .human-card p,
+  .human-card a {
+    font-size: 13px;
   }
 }
